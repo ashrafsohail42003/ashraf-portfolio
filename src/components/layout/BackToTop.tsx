@@ -1,25 +1,22 @@
 'use client';
 
-import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { useScroll, useMotionValueEvent, useReducedMotion } from 'framer-motion';
-import { useScrollPast } from '@/lib/use-scroll-past';
 import { ArrowUp } from 'lucide-react';
+import {
+  usePrefersReducedMotion,
+  useScrollProgress,
+} from '@/lib/use-reveal';
+import { useScrollPast } from '@/lib/use-scroll-past';
+
+const RADIUS = 20;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 /** Floating back-to-top with an ember progress ring; appears after 600px. */
 export function BackToTop() {
   const t = useTranslations('common');
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const [progress, setProgress] = useState(0);
+  const reduceMotion = usePrefersReducedMotion();
+  const progress = useScrollProgress();
   const visible = useScrollPast(600);
-
-  useMotionValueEvent(scrollYProgress, 'change', (value) =>
-    setProgress(Math.min(1, Math.max(0, value))),
-  );
-
-  const radius = 20;
-  const circumference = 2 * Math.PI * radius;
 
   return (
     <button
@@ -43,7 +40,7 @@ export function BackToTop() {
         <circle
           cx="24"
           cy="24"
-          r={radius}
+          r={RADIUS}
           fill="none"
           stroke="var(--border)"
           strokeWidth="2"
@@ -51,13 +48,13 @@ export function BackToTop() {
         <circle
           cx="24"
           cy="24"
-          r={radius}
+          r={RADIUS}
           fill="none"
           stroke="var(--accent)"
           strokeWidth="2"
           strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={circumference * (1 - progress)}
+          strokeDasharray={CIRCUMFERENCE}
+          strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
         />
       </svg>
       <ArrowUp className="relative size-4" aria-hidden="true" />

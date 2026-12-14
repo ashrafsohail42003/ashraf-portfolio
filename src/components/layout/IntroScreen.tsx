@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLocale } from 'next-intl';
+import { usePrefersReducedMotion } from '@/lib/use-reveal';
 import { profile } from '@/content/profile';
 import type { Locale } from '@/lib/types';
 
@@ -30,7 +30,7 @@ const noopSubscribe = () => () => {};
  * motion. The page renders underneath, so crawlers are never blocked.
  */
 export function IntroScreen() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const locale = useLocale() as Locale;
   const [elapsed, setElapsed] = useState(false);
   const firstVisit = useSyncExternalStore(
@@ -47,44 +47,33 @@ export function IntroScreen() {
     return () => window.clearTimeout(timer);
   }, [firstVisit, reduceMotion]);
 
+  if (!show) return null;
+
   return (
-    <AnimatePresence>
-      {show ? (
-        <motion.div
+    <div
+      aria-hidden="true"
+      className="intro-screen no-print fixed inset-0 z-[60] grid place-items-center bg-[var(--bg)]"
+    >
+      <div className="flex flex-col items-center gap-5">
+        <svg
+          viewBox="0 0 80 80"
+          className="size-20 text-[var(--accent)]"
           aria-hidden="true"
-          className="fixed inset-0 z-[60] grid place-items-center bg-[var(--bg)]"
-          initial={{ opacity: 1 }}
-          exit={{ y: '-100%', transition: { duration: 0.45, ease: 'easeInOut' } }}
+          focusable="false"
         >
-          <div className="flex flex-col items-center gap-5">
-            <svg
-              viewBox="0 0 80 80"
-              className="size-20 text-[var(--accent)]"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <motion.path
-                d="M14 22h52L40 68 14 22Z"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.7, ease: 'easeInOut' }}
-              />
-            </svg>
-            <motion.p
-              className="text-lg font-semibold tracking-tight"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.4, ease: 'easeOut' }}
-            >
-              {profile.name[locale]}
-            </motion.p>
-          </div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+          <path
+            d="M14 22h52L40 68 14 22Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinejoin="round"
+            className="intro-nabla"
+          />
+        </svg>
+        <p className="intro-name text-lg font-semibold tracking-tight">
+          {profile.name[locale]}
+        </p>
+      </div>
+    </div>
   );
 }

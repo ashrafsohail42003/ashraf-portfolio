@@ -15,9 +15,15 @@ import { Reveal, RevealItem } from '@/components/ui/Reveal';
 import { contactChannels } from '@/content/contact';
 import { profile } from '@/content/profile';
 import type { ContactChannel, Locale } from '@/lib/types';
-import { ContactForm } from './ContactForm';
 import { CopyEmail } from './CopyEmail';
+import dynamic from 'next/dynamic';
 import { LocalTime } from './LocalTime';
+
+/** Loaded only when a Resend key is configured, keeping zod and
+ *  react-hook-form out of the first-load bundle. */
+const ContactForm = dynamic(() =>
+  import('./ContactForm').then((mod) => mod.ContactForm),
+);
 
 const icons: Record<ContactChannel['icon'], LucideIcon> = {
   mail: Mail,
@@ -79,7 +85,7 @@ export async function Contact() {
               <RevealItem
                 as="li"
                 key={channel.id}
-                className="card-base card-hover flex items-center gap-3 p-4"
+                className="card-base card-hover flex min-w-0 items-center gap-3 p-4"
               >
                 <Icon
                   className="size-5 shrink-0 text-[var(--accent)]"
@@ -90,14 +96,14 @@ export async function Contact() {
                     href={channel.href}
                     target={external ? '_blank' : undefined}
                     rel={external ? 'noreferrer noopener' : undefined}
-                    className="flex flex-col"
+                    className="flex min-w-0 flex-col"
                   >
                     <span className="text-sm font-medium">
                       {channel.label[locale]}
                     </span>
                     <span
                       dir="ltr"
-                      className="truncate font-mono text-xs text-[var(--text-muted)] rtl:text-end"
+                      className="block truncate font-mono text-xs text-[var(--text-muted)] rtl:text-end"
                     >
                       {channel.value}
                     </span>

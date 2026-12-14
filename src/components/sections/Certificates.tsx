@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, FileCheck } from 'lucide-react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Button } from '@/components/ui/button';
@@ -109,7 +108,7 @@ function CertificateItem({ certificate }: { certificate: Certificate }) {
         <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
           {date ? <span>{date}</span> : null}
           {certificate.hours ? (
-            <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[var(--accent)]">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[var(--accent)]">
               {t('hours', { count: certificate.hours })}
             </span>
           ) : null}
@@ -146,7 +145,6 @@ function CertificateItem({ certificate }: { certificate: Certificate }) {
 
 export function Certificates() {
   const t = useTranslations('certificates');
-  const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<Filter>('all');
 
   const visible = useMemo(
@@ -183,25 +181,13 @@ export function Certificates() {
         ))}
       </ToggleGroup>
 
-      <motion.ul
-        layout={!reduceMotion}
-        className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visible.map((certificate) => (
-            <motion.li
-              key={certificate.id}
-              layout={!reduceMotion}
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-            >
-              <CertificateItem certificate={certificate} />
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </motion.ul>
+      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((certificate) => (
+          <li key={`${filter}-${certificate.id}`} className="filter-item">
+            <CertificateItem certificate={certificate} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Button } from '@/components/ui/button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -23,7 +22,6 @@ function matches(project: Project, filter: Filter): boolean {
 
 export function Projects() {
   const t = useTranslations('projects');
-  const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
 
@@ -76,28 +74,16 @@ export function Projects() {
       {visible.length === 0 ? (
         <p className="mt-10 text-sm text-[var(--text-muted)]">{t('empty')}</p>
       ) : (
-        <motion.ul
-          layout={!reduceMotion}
-          className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((project) => (
-              <motion.li
-                key={project.slug}
-                layout={!reduceMotion}
-                initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
-              >
-                <ProjectCard
-                  project={project}
-                  index={projects.indexOf(project)}
-                />
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
+        <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {visible.map((project) => (
+            <li key={`${filter}-${project.slug}`} className="filter-item">
+              <ProjectCard
+                project={project}
+                index={projects.indexOf(project)}
+              />
+            </li>
+          ))}
+        </ul>
       )}
 
       {remaining > 0 ? (

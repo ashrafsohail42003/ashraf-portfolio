@@ -59,7 +59,7 @@ export function Navbar({
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 w-full transition-colors duration-200',
+        'no-print sticky top-0 z-40 w-full transition-colors duration-200',
         scrolled
           ? 'border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-md'
           : 'border-b border-transparent',

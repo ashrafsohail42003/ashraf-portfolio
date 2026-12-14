@@ -1,46 +1,32 @@
 'use client';
 
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { createElement } from 'react';
+import { useReveal } from '@/lib/use-reveal';
 import { cn } from '@/lib/utils';
 
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.06 } },
-};
+type Tag = 'div' | 'section' | 'ul' | 'li' | 'article' | 'p';
 
-const item: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-};
-
-/** Fade + 16px rise when 20% in view, children staggered. */
+/** Fade + 16px rise when 20% in view; children stagger by 0.06s. */
 export function Reveal({
   children,
   className,
   as = 'div',
+  ...rest
 }: {
   children: React.ReactNode;
   className?: string;
-  as?: 'div' | 'section' | 'ul' | 'li' | 'article';
-}) {
-  const reduceMotion = useReducedMotion();
-  const Comp = motion[as];
+  as?: Tag;
+} & React.HTMLAttributes<HTMLElement>) {
+  const { ref, visible } = useReveal<HTMLElement>();
 
-  if (reduceMotion) {
-    const Static = as;
-    return <Static className={className}>{children}</Static>;
-  }
-
-  return (
-    <Comp
-      className={cn(className)}
-      variants={container}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-    >
-      {children}
-    </Comp>
+  return createElement(
+    as,
+    {
+      ref,
+      className: cn('reveal-group', visible && 'is-visible', className),
+      ...rest,
+    },
+    children,
   );
 }
 
@@ -48,22 +34,21 @@ export function RevealItem({
   children,
   className,
   as = 'div',
+  index = 0,
+  ...rest
 }: {
   children: React.ReactNode;
   className?: string;
-  as?: 'div' | 'li' | 'article' | 'p';
-}) {
-  const reduceMotion = useReducedMotion();
-  const Comp = motion[as];
-
-  if (reduceMotion) {
-    const Static = as;
-    return <Static className={className}>{children}</Static>;
-  }
-
-  return (
-    <Comp className={cn(className)} variants={item}>
-      {children}
-    </Comp>
+  as?: Tag;
+  index?: number;
+} & React.HTMLAttributes<HTMLElement>) {
+  return createElement(
+    as,
+    {
+      className: cn('reveal', className),
+      style: { '--reveal-index': index } as React.CSSProperties,
+      ...rest,
+    },
+    children,
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReveal } from '@/lib/use-reveal';
+import { cn } from '@/lib/utils';
 
 /** Hand-drawn ember underline that draws once on reveal — the teaching signature. */
 export function WhiteboardUnderline({
@@ -8,9 +9,10 @@ export function WhiteboardUnderline({
 }: {
   children: React.ReactNode;
 }) {
-  const reduceMotion = useReducedMotion();
+  const { ref, visible } = useReveal<HTMLSpanElement>(0.8);
+
   return (
-    <span className="relative inline-block">
+    <span ref={ref} className="relative inline-block">
       <span className="relative z-10">{children}</span>
       <svg
         className="absolute inset-x-0 -bottom-1 h-2 w-full text-[var(--accent)]"
@@ -19,16 +21,13 @@ export function WhiteboardUnderline({
         aria-hidden="true"
         focusable="false"
       >
-        <motion.path
+        <path
           d="M2 5.5c18-3 38-4 58-3s40 3 58 2"
           fill="none"
           stroke="currentColor"
           strokeWidth="2.5"
           strokeLinecap="round"
-          initial={reduceMotion ? false : { pathLength: 0 }}
-          whileInView={reduceMotion ? undefined : { pathLength: 1 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className={cn('underline-path', visible && 'is-visible')}
         />
       </svg>
     </span>

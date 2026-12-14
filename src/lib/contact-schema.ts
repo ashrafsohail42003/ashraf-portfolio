@@ -15,8 +15,9 @@ export const contactSchema = z.object({
     .trim()
     .min(10, 'errorMessage')
     .max(2000, 'errorMessage'),
-  /** Honeypot: must stay empty. */
-  website: z.string().max(0).optional(),
+  /** Honeypot. Any value is parsed, so the action can accept a bot's
+   *  submission silently instead of answering it with a visible error. */
+  website: z.string().optional(),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

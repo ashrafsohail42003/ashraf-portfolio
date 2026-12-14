@@ -105,7 +105,8 @@ export default async function ResumePage({
                   </span>
                 </h3>
                 <p className="font-mono text-xs text-[var(--text-muted)]">
-                  {entry.dates[typed]} · {entry.location[typed]}
+                  {entry.dates ? `${entry.dates[typed]} · ` : ''}
+                  {entry.location[typed]}
                 </p>
               </div>
               <p className="mt-1 text-sm text-[var(--text-muted)]">

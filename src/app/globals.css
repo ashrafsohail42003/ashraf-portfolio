@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* ── Arabic face, self-hosted so it is requested only on /ar ────── */
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-arabic-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-arabic-500.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-arabic-600.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ── Design tokens ─────────────────────────────────────────────── */
@@ -46,7 +74,7 @@
   --color-link: var(--link);
 
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: var(--font-plex-arabic), var(--font-plex-sans), ui-sans-serif,
+  --font-arabic: 'IBM Plex Sans Arabic', var(--font-plex-sans), ui-sans-serif,
     system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
@@ -405,4 +433,111 @@ html[lang="ar"] .eyebrow-text {
   border-radius: 12px;
   max-width: 100%;
   height: auto;
+}
+
+/* ── Motion layer ──────────────────────────────────────────────── */
+/* Entrance animations are CSS driven and gated by an IntersectionObserver
+   that adds .is-visible. Under reduced motion the final state applies
+   immediately, so nothing is ever hidden. */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+  transition-delay: calc(var(--reveal-index, 0) * 0.06s);
+}
+
+.reveal-group.is-visible .reveal,
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.underline-path {
+  stroke-dasharray: 130;
+  stroke-dashoffset: 130;
+}
+
+.is-visible .underline-path,
+.underline-path.is-visible {
+  transition: stroke-dashoffset 0.6s ease-out;
+  stroke-dashoffset: 0;
+}
+
+@keyframes ak-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes ak-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes ak-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* A rotating square box grows its axis-aligned bounds by up to √2, which
+   would add horizontal page scroll at 360px. The rings are circles
+   inscribed in this square, so clipping the inline axis hides nothing
+   visible, while the chips keep drifting freely on the block axis. */
+.emblem { overflow-x: clip; }
+
+.orbit-ring { animation: ak-spin 40s linear infinite; }
+.orbit-ring-reverse { animation: ak-spin-reverse 40s linear infinite; }
+.orbit-chip { animation: ak-float 6s ease-in-out infinite; }
+
+.emblem:hover .orbit-ring,
+.emblem:hover .orbit-ring-reverse,
+.emblem:hover .orbit-chip {
+  animation-play-state: paused;
+}
+
+@keyframes ak-draw-nabla {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ak-lift-away {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+
+.intro-screen { animation: ak-lift-away 0.45s ease-in-out 1.15s forwards; }
+.intro-nabla {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: ak-draw-nabla 0.7s ease-in-out forwards;
+}
+.intro-name { opacity: 0; animation: ak-rise-in 0.4s ease-out 0.6s forwards; }
+
+@keyframes ak-card-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.filter-item { animation: ak-card-in 0.3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .underline-path { stroke-dashoffset: 0; }
+  .orbit-ring,
+  .orbit-ring-reverse,
+  .orbit-chip,
+  .filter-item,
+  .intro-screen,
+  .intro-nabla,
+  .intro-name {
+    animation: none;
+  }
+  .intro-name { opacity: 1; }
+  .intro-nabla { stroke-dashoffset: 0; }
 }

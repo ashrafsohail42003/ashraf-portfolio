@@ -38,6 +38,7 @@ export function LocaleSwitch({ className }: { className?: string }) {
     >
       {routing.locales.map((code) => {
         const active = code === locale;
+        const glyph = code === 'en' ? t('en') : t('ar');
         return (
           <button
             key={code}
@@ -45,7 +46,9 @@ export function LocaleSwitch({ className }: { className?: string }) {
             lang={code}
             onClick={() => switchTo(code)}
             aria-current={active ? 'true' : undefined}
-            aria-label={code === 'en' ? t('switchToEn') : t('switchToAr')}
+            aria-label={`${glyph} — ${
+              code === 'en' ? t('switchToEn') : t('switchToAr')
+            }`}
             className={cn(
               'min-w-9 rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
               active
@@ -53,7 +56,7 @@ export function LocaleSwitch({ className }: { className?: string }) {
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]',
             )}
           >
-            {code === 'en' ? t('en') : t('ar')}
+            {glyph}
           </button>
         );
       })}

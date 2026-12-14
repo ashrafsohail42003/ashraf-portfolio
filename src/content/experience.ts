@@ -23,7 +23,6 @@ export const experience: ExperienceEntry[] = [
     organization: 'CSHub · OnlineMihna · Portfolio CMS',
     type: { en: 'Team project', ar: 'مشروع فريق' },
     location: { en: 'Remote', ar: 'عن بُعد' },
-    dates: { en: '—', ar: '—' },
     body: {
       en: 'Full-stack work on Next.js and Supabase products: a learning community, a talent platform and a portfolio CMS.',
       ar: 'عمل متكامل على منتجات Next.js وSupabase: مجتمع تعلّم، ومنصة مواهب، ونظام إدارة محتوى لموقع أعمال.',
@@ -39,7 +38,6 @@ export const experience: ExperienceEntry[] = [
     organization: 'Mostaql · Khamsat · Freelancer.com',
     type: { en: 'Freelance', ar: 'عمل حر' },
     location: { en: 'Remote', ar: 'عن بُعد' },
-    dates: { en: '—', ar: '—' },
     body: {
       en: 'AI and web projects for clients on Arab freelance platforms.',
       ar: 'مشاريع ذكاء اصطناعي وويب لعملاء على منصات العمل الحر العربية.',

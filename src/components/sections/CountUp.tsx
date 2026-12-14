@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { usePrefersReducedMotion, useReveal } from '@/lib/use-reveal';
 
 /** Counts up once when the number scrolls into view. */
 export function CountUp({
@@ -13,13 +13,12 @@ export function CountUp({
   suffix?: string;
   duration?: number;
 }) {
-  const reduceMotion = useReducedMotion();
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [display, setDisplay] = useState(reduceMotion ? value : 0);
+  const reduceMotion = usePrefersReducedMotion();
+  const { ref, visible } = useReveal<HTMLSpanElement>(0.6);
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (reduceMotion || !inView) return;
+    if (reduceMotion || !visible) return;
     let frame = 0;
     const start = performance.now();
 
@@ -32,11 +31,11 @@ export function CountUp({
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [duration, inView, reduceMotion, value]);
+  }, [duration, reduceMotion, value, visible]);
 
   return (
     <span ref={ref}>
-      {reduceMotion ? value : display}
+      {reduceMotion || !visible ? value : display}
       {suffix}
     </span>
   );

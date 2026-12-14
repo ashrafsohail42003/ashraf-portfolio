@@ -1,8 +1,4 @@
-import {
-  IBM_Plex_Sans,
-  IBM_Plex_Sans_Arabic,
-  IBM_Plex_Mono,
-} from 'next/font/google';
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 
 export const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
@@ -11,14 +7,15 @@ export const plexSans = IBM_Plex_Sans({
   variable: '--font-plex-sans',
 });
 
-/** Arabic faces are not preloaded, so /en never pays for them. */
-export const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  variable: '--font-plex-arabic',
-  preload: false,
-});
+/**
+ * IBM Plex Sans Arabic is self-hosted in public/fonts and declared in
+ * globals.css, so its files are requested only where Arabic text appears
+ * and /ar can preload them explicitly.
+ */
+export const arabicFontFiles = [
+  '/fonts/ibm-plex-sans-arabic-400.woff2',
+  '/fonts/ibm-plex-sans-arabic-600.woff2',
+];
 
 export const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],

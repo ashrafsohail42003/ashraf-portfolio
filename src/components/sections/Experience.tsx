@@ -38,9 +38,11 @@ export async function Experience() {
                   {entry.organization}
                 </span>
               </h3>
-              <p className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
-                {entry.dates[locale]}
-              </p>
+              {entry.dates ? (
+                <p className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
+                  {entry.dates[locale]}
+                </p>
+              ) : null}
             </div>
 
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">

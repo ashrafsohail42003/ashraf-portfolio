@@ -79,7 +79,8 @@ export type ExperienceEntry = {
   organization: string;
   type: Localized;
   location: Localized;
-  dates: Localized;
+  /** Omitted where the dates are not known; nothing is rendered in its place. */
+  dates?: Localized;
   body: Localized;
   chips: string[];
 };

@@ -1,17 +1,26 @@
 'use client';
 
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, type Resolver } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
 import { Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { sendContactMessage } from '@/app/actions/contact';
-import {
-  contactSchema,
-  type ContactErrorKey,
-  type ContactInput,
-} from '@/lib/contact-schema';
+import type { ContactErrorKey, ContactInput } from '@/lib/contact-schema';
+import { validateContact } from '@/lib/contact-validate';
+
+const resolver: Resolver<ContactInput> = async (values) => {
+  const issues = validateContact(values);
+  const errors = Object.fromEntries(
+    Object.entries(issues).map(([field, key]) => [
+      field,
+      { type: 'validate', message: key },
+    ]),
+  );
+  return Object.keys(errors).length
+    ? { values: {}, errors }
+    : { values, errors: {} };
+};
 
 const fieldClass =
   'w-full rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
@@ -28,7 +37,7 @@ export function ContactForm() {
     watch,
     formState: { errors, isSubmitting },
   } = useForm<ContactInput>({
-    resolver: zodResolver(contactSchema),
+    resolver,
     defaultValues: { name: '', email: '', message: '', website: '' },
   });
 

@@ -31,7 +31,7 @@ export async function Research() {
         <RevealItem className="card-base p-6 md:p-10">
           <UnlearningDiagram className="mb-8" />
 
-          <p className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 font-mono text-[11px] text-[var(--accent)]">
+          <p className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-[11px] text-[var(--accent)]">
             {t('status')}
           </p>
 

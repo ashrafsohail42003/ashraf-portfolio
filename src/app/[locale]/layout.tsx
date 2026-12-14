@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { preload } from 'react-dom';
 import { Analytics } from '@vercel/analytics/next';
 import { routing } from '@/i18n/routing';
-import { plexArabic, plexMono, plexSans } from '@/lib/fonts';
+import { arabicFontFiles, plexMono, plexSans } from '@/lib/fonts';
 import { canonical, languageAlternates, ogLocale, siteUrl } from '@/lib/site';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { Navbar } from '@/components/layout/Navbar';
@@ -12,7 +13,6 @@ import { Footer } from '@/components/layout/Footer';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { IntroScreen } from '@/components/layout/IntroScreen';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
-import { TooltipProvider } from '@/components/ui/tooltip';
 import { hasPublishedNotes } from '@/lib/notes';
 import { profile } from '@/content/profile';
 import type { Locale } from '@/lib/types';
@@ -73,6 +73,18 @@ export default async function LocaleLayout({
 
   const t = await getTranslations('common');
   const isArabic = locale === 'ar';
+
+  // Only /ar requests the Arabic faces, and preloading them keeps the
+  // first paint free of a font swap.
+  if (isArabic) {
+    for (const href of arabicFontFiles) {
+      preload(href, {
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: 'anonymous',
+      });
+    }
+  }
   const showNotes = hasPublishedNotes();
 
   return (
@@ -80,33 +92,29 @@ export default async function LocaleLayout({
       lang={locale}
       dir={isArabic ? 'rtl' : 'ltr'}
       suppressHydrationWarning
-      className={`${plexSans.variable} ${plexMono.variable} ${
-        isArabic ? plexArabic.variable : ''
-      }`}
+      className={`${plexSans.variable} ${plexMono.variable}`}
     >
       <body className="min-h-screen antialiased">
         <NextIntlClientProvider>
           <ThemeProvider>
-            <TooltipProvider delayDuration={200}>
-              <div className="site-backdrop" aria-hidden="true" />
-              <IntroScreen />
-              <SmoothScroll />
-              <a href="#main" className="skip-link no-print">
-                {t('skipToContent')}
-              </a>
-              <Navbar
-                showNotes={showNotes}
-                localeName={profile.name[locale as Locale]}
-              />
-              <main id="main" className="relative">
-                {children}
-              </main>
-              <Footer showNotes={showNotes} />
-              <BackToTop />
-            </TooltipProvider>
+            <div className="site-backdrop" aria-hidden="true" />
+            <IntroScreen />
+            <SmoothScroll />
+            <a href="#main" className="skip-link no-print">
+              {t('skipToContent')}
+            </a>
+            <Navbar
+              showNotes={showNotes}
+              localeName={profile.name[locale as Locale]}
+            />
+            <main id="main" className="relative">
+              {children}
+            </main>
+            <Footer showNotes={showNotes} />
+            <BackToTop />
           </ThemeProvider>
         </NextIntlClientProvider>
-        <Analytics />
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

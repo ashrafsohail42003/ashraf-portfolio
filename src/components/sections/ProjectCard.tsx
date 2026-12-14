@@ -65,7 +65,7 @@ export function ProjectCard({
           <span aria-hidden="true">·</span>
           <span>{t(categoryKey[project.category])}</span>
           <span
-            className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[var(--accent)]"
+            className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[var(--accent)]"
             data-status={project.status}
           >
             {t(statusKey[project.status])}
