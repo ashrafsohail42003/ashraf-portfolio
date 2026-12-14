@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "title": "Ashraf Kahlout — ML Engineer · LLMs, RAG & Agentic AI",
+    "description": "ML Engineer from Gaza building LLM and RAG systems, teaching machine learning in Arabic, and researching machine unlearning.",
+    "ogSiteName": "Ashraf Kahlout Portfolio"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "backToTop": "Back to top",
+    "copy": "Copy email address",
+    "copied": "Copied",
+    "close": "Close",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "externalLink": "Opens in a new tab",
+    "scrollProgress": "Page scroll progress"
+  },
+  "nav": {
+    "about": "About",
+    "journey": "Journey",
+    "projects": "Projects",
+    "teaching": "Teaching",
+    "research": "Research",
+    "certificates": "Certificates",
+    "notes": "Notes",
+    "contact": "Contact",
+    "cta": "Let's talk",
+    "home": "Home",
+    "primaryLabel": "Main navigation"
+  },
+  "theme": {
+    "toggle": "Switch theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "locale": {
+    "label": "Change language",
+    "en": "EN",
+    "ar": "ع",
+    "switchToEn": "Switch to English",
+    "switchToAr": "التبديل إلى العربية"
+  },
+  "hero": {
+    "buildPrefix": "I build",
+    "arrow": "→",
+    "viewWork": "View my work",
+    "viewCv": "View CV",
+    "builtOn": "built on",
+    "emblemLabel": "Nabla monogram with orbiting technology chips",
+    "rotatingLabel": "I build RAG assistants, LLM agents, ML models that ship, and explanations that land."
+  },
+  "about": {
+    "eyebrow": "About",
+    "headingTop": "From equations",
+    "headingAccent": "to working AI.",
+    "p1": "My story with mathematics began when a teacher told me I was the smartest student he had ever taught. I competed in city-level math competitions throughout school, and the question I kept asking, \"why does this work?\", is the one I now ask of every model I build.",
+    "p2": "In Gaza, on an unstable connection and a modest laptop, I built a RAG assistant for the Islamic University of Gaza. Students and staff now get answers in seconds instead of hours. During the war I volunteered in data work for patients and medical studies, and learned that a model is worth only the difference it makes to people.",
+    "currentlyLabel": "Currently",
+    "currently1": "MSc Computer Engineering (AI-focused), Islamic University of Gaza — expected May 2027",
+    "currently2": "Building an Arabic Machine Learning diploma",
+    "currently3": "Researching identity unlearning in biometric systems"
+  },
+  "featured": {
+    "eyebrow": "Featured case study",
+    "title": "Hours to seconds: a RAG assistant for a university",
+    "body": "Students and staff at the Islamic University of Gaza waited hours for answers. I built a RAG assistant with permission controls, so each user gets accurate answers from the documents they are allowed to see. Answers now arrive in seconds, and the performance rating rose from 3 to 4.7.",
+    "cta": "Read the case study",
+    "diagramLabel": "RAG pipeline: a question from a student or staff member passes access control, a retriever over university documents and an LLM via LangChain, and returns an answer.",
+    "step1": "Student/staff question",
+    "step2": "Access control",
+    "step3": "Retriever over university documents",
+    "step4": "LLM via LangChain",
+    "step5": "Answer"
+  },
+  "journey": {
+    "eyebrow": "Journey",
+    "headingTop": "From competitions",
+    "headingAccent": "to research."
+  },
+  "expertise": {
+    "eyebrow": "Expertise",
+    "heading": "What I work with"
+  },
+  "projects": {
+    "eyebrow": "Projects",
+    "heading": "Selected work",
+    "filterLabel": "Filter projects by category",
+    "all": "All",
+    "ai": "AI & LLM",
+    "research": "Research",
+    "web": "Web",
+    "tools": "Tools",
+    "team": "Team",
+    "count": "{count, plural, =1 {# project} other {# projects}}",
+    "more": "More projects ({count})",
+    "less": "Show fewer projects",
+    "liveDemo": "Live demo",
+    "github": "GitHub",
+    "writeups": "Engineering write-ups",
+    "details": "Details",
+    "detailsFor": "Details for {title}",
+    "caseStudy": "Read the case study",
+    "teamBadge": "Team project · with {name}",
+    "features": "Features",
+    "engineering": "Engineering focus",
+    "results": "Results",
+    "stack": "Stack",
+    "role": "Role",
+    "empty": "No projects match this filter.",
+    "coverAlt": "Generated cover for {title}",
+    "statusProduction": "Production",
+    "statusInProgress": "In progress",
+    "statusCompleted": "Completed",
+    "statusResearch": "Research",
+    "categoryAi": "AI & LLM",
+    "categoryResearch": "Research",
+    "categoryWeb": "Web",
+    "categoryTools": "Tools"
+  },
+  "teaching": {
+    "eyebrow": "Teaching",
+    "headingTop": "Explaining is",
+    "headingAccent": "part of the work."
+  },
+  "research": {
+    "eyebrow": "Research",
+    "headingTop": "Can a model",
+    "headingAccent": "truly forget you?",
+    "question": "The question in plain language",
+    "datasets": "Datasets",
+    "method": "Method",
+    "status": "In preparation for journal submission",
+    "preprint": "Preprint coming soon",
+    "diagramLabel": "Unlearning pipeline: enrol, delete template, membership test, exact unlearning.",
+    "step1": "Enroll",
+    "step2": "Delete template",
+    "step3": "Membership test",
+    "step4": "Exact unlearning"
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "heading": "Professional experience",
+    "educationHeading": "Education"
+  },
+  "skills": {
+    "eyebrow": "Toolkit",
+    "heading": "Skills & stack",
+    "counterLabel": "technologies & practices",
+    "itemCount": "{count, plural, =1 {# item} other {# items}}"
+  },
+  "certificates": {
+    "eyebrow": "Certificates",
+    "heading": "Certificates & training",
+    "filterLabel": "Filter certificates by category",
+    "all": "All",
+    "aiData": "AI & Data",
+    "web": "Web",
+    "programming": "Programming",
+    "view": "View certificate",
+    "verify": "Verify",
+    "hours": "{count} hours",
+    "credentialId": "Certificate ID {id}",
+    "imageAlt": "{title} — certificate issued by {issuer}",
+    "openLightbox": "Open a larger view of {title}",
+    "noDate": "Undated"
+  },
+  "notes": {
+    "eyebrow": "Lab notes",
+    "headingTop": "Notes from building",
+    "headingAccent": "and teaching.",
+    "all": "All notes",
+    "pageTitle": "Lab notes",
+    "pageDescription": "Notes from building ML systems and teaching them in Arabic.",
+    "filterLabel": "Filter notes by tag",
+    "allTags": "All",
+    "caseStudy": "Case study",
+    "lesson": "Lesson",
+    "research": "Research",
+    "teaching": "Teaching",
+    "readMore": "Read note",
+    "empty": "No notes yet.",
+    "backToNotes": "All notes"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "headingTop": "Let's build",
+    "headingAccent": "AI that works.",
+    "text": "A role, a project, or a question about ML: my inbox is open. Send a message here or reach me on any channel below.",
+    "localTime": "Local time {time}",
+    "formTitle": "Send a message",
+    "name": "Your name",
+    "email": "Email",
+    "message": "Message",
+    "counter": "{count} / 2000",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thanks, your message is on its way.",
+    "error": "Couldn't send. Try again or email me directly.",
+    "channelsLabel": "Contact channels",
+    "honeypotLabel": "Leave this field empty",
+    "errorName": "Please enter your name (2–80 characters).",
+    "errorEmail": "Please enter a valid email address.",
+    "errorMessage": "Please write a message between 10 and 2000 characters.",
+    "errorRateLimit": "Too many messages sent. Please try again later."
+  },
+  "footer": {
+    "role": "Ashraf Kahlout — ML Engineer",
+    "navigate": "Navigate",
+    "connect": "Connect",
+    "resources": "Resources",
+    "cv": "CV",
+    "notes": "Notes",
+    "copyright": "© 2026 Ashraf Kahlout",
+    "builtWith": "Built with Next.js, TypeScript & Tailwind CSS"
+  },
+  "resume": {
+    "title": "Résumé",
+    "save": "Save as PDF",
+    "summary": "Summary",
+    "experience": "Experience",
+    "education": "Education",
+    "projects": "Selected projects",
+    "certificates": "Certificates",
+    "skills": "Skills",
+    "backHome": "Back to portfolio"
+  },
+  "caseStudy": {
+    "back": "Back to projects",
+    "overview": "Overview",
+    "role": "Role",
+    "stack": "Stack",
+    "features": "Features",
+    "engineering": "Engineering focus",
+    "results": "Results",
+    "eyebrow": "Case study"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist.",
+    "cta": "Back to home"
+  }
+}
