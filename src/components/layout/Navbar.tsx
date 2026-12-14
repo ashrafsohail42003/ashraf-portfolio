@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Menu } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -16,6 +16,7 @@ import { LogoMark } from '@/components/ui/LogoMark';
 import { LocaleSwitch } from './LocaleSwitch';
 import { ThemeToggle } from './ThemeToggle';
 import { ScrollProgress } from './ScrollProgress';
+import { useScrollPast } from '@/lib/use-scroll-past';
 import { cn } from '@/lib/utils';
 
 type NavKey =
@@ -48,15 +49,8 @@ export function Navbar({
 }) {
   const t = useTranslations('nav');
   const tc = useTranslations('common');
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const scrolled = useScrollPast(24);
 
   const links = SECTION_LINKS.filter(
     (link) => showNotes || link.key !== 'notes',

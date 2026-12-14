@@ -61,6 +61,9 @@
     "currently2": "Building an Arabic Machine Learning diploma",
     "currently3": "Researching identity unlearning in biometric systems"
   },
+  "stats": {
+    "label": "Key numbers"
+  },
   "featured": {
     "eyebrow": "Featured case study",
     "title": "Hours to seconds: a RAG assistant for a university",

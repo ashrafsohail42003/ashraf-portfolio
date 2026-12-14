@@ -1,26 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useScroll, useMotionValueEvent, useReducedMotion } from 'framer-motion';
+import { useScrollPast } from '@/lib/use-scroll-past';
 import { ArrowUp } from 'lucide-react';
 
 /** Floating back-to-top with an ember progress ring; appears after 600px. */
 export function BackToTop() {
   const t = useTranslations('common');
   const reduceMotion = useReducedMotion();
-  const { scrollY, scrollYProgress } = useScroll();
-  const [visible, setVisible] = useState(false);
+  const { scrollYProgress } = useScroll();
   const [progress, setProgress] = useState(0);
+  const visible = useScrollPast(600);
 
-  useMotionValueEvent(scrollY, 'change', (value) => setVisible(value > 600));
   useMotionValueEvent(scrollYProgress, 'change', (value) =>
     setProgress(Math.min(1, Math.max(0, value))),
   );
-
-  useEffect(() => {
-    setVisible(window.scrollY > 600);
-  }, []);
 
   const radius = 20;
   const circumference = 2 * Math.PI * radius;
