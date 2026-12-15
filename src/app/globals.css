@@ -1,128 +1,556 @@
 @import "tailwindcss";
 
-@theme {
-  --color-aura-purple: #a855f7;
-  --color-aura-blue: #3b82f6;
-  --color-aura-cyan: #06b6d4;
-  --color-background: #030014;
-  --color-foreground: #ffffff;
+/* ── Arabic face, self-hosted so it is requested only on /ar ────── */
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-arabic-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-arabic-500.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-arabic-600.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
 }
 
-:root {
-  --background: #030014;
-  --foreground: #ffffff;
-  --aura-glow: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.15), transparent 70%);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ─────────────────────────────────────────────── */
+/* Dark is the default theme; light is a full equal. */
+
+:root,
+.dark {
+  --bg: #08152a;
+  --surface: #0d2340;
+  --surface-2: #12305a;
+  --border: #1c3355;
+  --text: #fff6ee;
+  --text-muted: #a9b4c6;
+  --accent: #f0642a;
+  --accent-fg: #08152a;
+  --link: #7ea6e8;
+  --grid-opacity: 0.06;
+  --glow-opacity: 0.12;
 }
+
+.light {
+  --bg: #fff6ee;
+  --surface: #ffffff;
+  --surface-2: #f7ebdd;
+  --border: #e8d9c7;
+  --text: #0d2340;
+  --text-muted: #5e6470;
+  --accent: #c2410c;
+  --accent-fg: #ffffff;
+  --link: #2b5ba8;
+  --grid-opacity: 0.05;
+  --glow-opacity: 0.08;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-link: var(--link);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', var(--font-plex-sans), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
 
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  border-color: var(--border);
 }
 
-html,
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-  background: var(--background);
-  color: var(--foreground);
-  scroll-behavior: initial;
-  /* Lenis handles this */
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-section {
-  padding-left: 2rem;
-  padding-right: 2rem;
-  margin-bottom: 8rem;
-  /* Increased vertical spacing between sections */
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+  line-height: 1.85;
 }
 
-@media (min-width: 1024px) {
-  section {
-    padding-left: 5%;
-    padding-right: 5%;
-  }
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  letter-spacing: normal;
+  text-transform: none;
 }
 
-@layer utilities {
-  .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-  }
-
-  .glass-hover {
-    @apply hover:border-aura-purple/50 hover:bg-white/5 transition-all duration-500;
-  }
-
-  .text-gradient {
-    background: linear-gradient(to right, #a855f7, #3b82f6, #06b6d4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .keyword {
-    @apply text-aura-cyan font-bold;
-  }
-
-  .aura-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background:
-      radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.15), transparent 40%),
-      radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.15), transparent 40%),
-      radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1), transparent 60%);
-    filter: blur(100px);
-  }
-
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 240px;
-    gap: 1.5rem;
-  }
-
-  /* Bento Tile Variations */
-  .bento-col-1 {
-    grid-column: span 1;
-  }
-
-  .bento-col-2 {
-    grid-column: span 2;
-  }
-
-  .bento-row-1 {
-    grid-row: span 1;
-  }
-
-  .bento-row-2 {
-    grid-row: span 2;
-  }
-
-  @media (max-width: 1024px) {
-    .bento-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .bento-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-  }
+/*
+ * IBM Plex Mono has no Arabic glyphs, so Arabic words inside mono labels
+ * (stats, chips, the "built on" card) fell through to a system monospace
+ * face that does not join the letters. The Arabic face is limited by its
+ * unicode-range, so listing it first catches Arabic letters only; digits,
+ * Latin and symbols still render in Plex Mono.
+ */
+html[lang="ar"] .font-mono,
+html[lang="ar"] .prose-note code {
+  font-family: 'IBM Plex Sans Arabic', var(--font-plex-mono), ui-monospace,
+    monospace;
 }
 
-/* Custom Selection */
 ::selection {
-  background: rgba(168, 85, 247, 0.3);
-  color: #fff;
+  background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Background: 24px dot grid + two soft ember glows ──────────── */
+
+.site-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg);
+}
+
+.site-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--text) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+  opacity: var(--grid-opacity);
+}
+
+.site-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(
+      60rem 40rem at var(--glow-x, 100%) -10%,
+      color-mix(in srgb, var(--accent) 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      45rem 35rem at var(--glow-x-2, 75%) 45%,
+      color-mix(in srgb, var(--accent) 45%, transparent),
+      transparent 70%
+    );
+  opacity: var(--glow-opacity);
+}
+
+[dir="rtl"] .site-backdrop::after {
+  --glow-x: 0%;
+  --glow-x-2: 25%;
+}
+
+/* ── Utilities ─────────────────────────────────────────────────── */
+
+.content-width {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .content-width {
+    padding-inline: 2rem;
+  }
+}
+
+.section-pad {
+  padding-block: 64px;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-block: 96px;
+  }
+}
+
+.eyebrow-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+html[lang="ar"] .eyebrow-text {
+  font-family: var(--font-arabic);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 13px;
+}
+
+.hero-name {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.card-base {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card-hover:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover:hover {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-control);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Print (resume page) ───────────────────────────────────────── */
+
+@media print {
+  .site-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  :root,
+  .dark,
+  .light {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --border: #d4d4d4;
+    --text: #111111;
+    --text-muted: #444444;
+    --accent: #9a3412;
+    --accent-fg: #ffffff;
+    --link: #1d4ed8;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+
+  @page {
+    margin: 14mm;
+  }
+}
+
+/* ── Overlay animations (Radix data-state driven) ──────────────── */
+
+@keyframes ak-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ak-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes ak-dialog-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes ak-dialog-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+}
+@keyframes ak-dialog-in-rtl {
+  from { opacity: 0; transform: translate(50%, -50%) scale(0.96); }
+  to { opacity: 1; transform: translate(50%, -50%) scale(1); }
+}
+@keyframes ak-dialog-out-rtl {
+  from { opacity: 1; transform: translate(50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(50%, -50%) scale(0.96); }
+}
+@keyframes ak-sheet-in {
+  from { transform: translateX(var(--sheet-offset, 100%)); }
+  to { transform: translateX(0); }
+}
+@keyframes ak-sheet-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--sheet-offset, 100%)); }
+}
+
+.anim-overlay[data-state='open'] { animation: ak-fade-in 0.2s ease-out; }
+.anim-overlay[data-state='closed'] { animation: ak-fade-out 0.2s ease-in; }
+
+.anim-dialog[data-state='open'] { animation: ak-dialog-in 0.2s ease-out; }
+.anim-dialog[data-state='closed'] { animation: ak-dialog-out 0.2s ease-in; }
+[dir='rtl'] .anim-dialog[data-state='open'] { animation-name: ak-dialog-in-rtl; }
+[dir='rtl'] .anim-dialog[data-state='closed'] { animation-name: ak-dialog-out-rtl; }
+
+.anim-sheet { --sheet-offset: 100%; }
+[dir='rtl'] .anim-sheet { --sheet-offset: -100%; }
+.anim-sheet[data-state='open'] { animation: ak-sheet-in 0.3s ease-out; }
+.anim-sheet[data-state='closed'] { animation: ak-sheet-out 0.2s ease-in; }
+
+@keyframes ak-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+.pulse-dot { animation: ak-pulse-dot 2s ease-in-out infinite; }
+
+/* ── MDX note body ─────────────────────────────────────────────── */
+
+.prose-note h2 {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prose-note h3 {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prose-note ul,
+.prose-note ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.prose-note ul { list-style: disc; }
+.prose-note ol { list-style: decimal; }
+
+.prose-note a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-note code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--surface-2);
+  border-radius: 6px;
+  padding: 0.1rem 0.35rem;
+}
+
+.prose-note pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 1rem;
+}
+
+.prose-note pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose-note blockquote {
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 1rem;
+  font-style: italic;
+}
+
+.prose-note img {
+  border-radius: 12px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Motion layer ──────────────────────────────────────────────── */
+/* Entrance animations are CSS driven and gated by an IntersectionObserver
+   that adds .is-visible. Under reduced motion the final state applies
+   immediately, so nothing is ever hidden. */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+  transition-delay: calc(var(--reveal-index, 0) * 0.06s);
+}
+
+.reveal-group.is-visible .reveal,
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.underline-path {
+  stroke-dasharray: 130;
+  stroke-dashoffset: 130;
+}
+
+.is-visible .underline-path,
+.underline-path.is-visible {
+  transition: stroke-dashoffset 0.6s ease-out;
+  stroke-dashoffset: 0;
+}
+
+@keyframes ak-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes ak-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes ak-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* A rotating square box grows its axis-aligned bounds by up to √2, which
+   would add horizontal page scroll at 360px. The rings are circles
+   inscribed in this square, so clipping the inline axis hides nothing
+   visible, while the chips keep drifting freely on the block axis. */
+.emblem { overflow-x: clip; }
+
+.orbit-ring { animation: ak-spin 40s linear infinite; }
+.orbit-ring-reverse { animation: ak-spin-reverse 40s linear infinite; }
+.orbit-chip { animation: ak-float 6s ease-in-out infinite; }
+
+.emblem:hover .orbit-ring,
+.emblem:hover .orbit-ring-reverse,
+.emblem:hover .orbit-chip {
+  animation-play-state: paused;
+}
+
+@keyframes ak-draw-nabla {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ak-lift-away {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+
+.intro-screen { animation: ak-lift-away 0.45s ease-in-out 1.15s forwards; }
+.intro-nabla {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: ak-draw-nabla 0.7s ease-in-out forwards;
+}
+.intro-name { opacity: 0; animation: ak-rise-in 0.4s ease-out 0.6s forwards; }
+
+@keyframes ak-card-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.filter-item { animation: ak-card-in 0.3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .underline-path { stroke-dashoffset: 0; }
+  .orbit-ring,
+  .orbit-ring-reverse,
+  .orbit-chip,
+  .filter-item,
+  .intro-screen,
+  .intro-nabla,
+  .intro-name {
+    animation: none;
+  }
+  .intro-name { opacity: 1; }
+  .intro-nabla { stroke-dashoffset: 0; }
 }
