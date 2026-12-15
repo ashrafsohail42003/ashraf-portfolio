@@ -61,7 +61,7 @@ All three are optional in development. Copy them from `.env.example`.
 
 | Variable | What it does |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Absolute base URL used for canonicals, `hreflang`, the sitemap and OG images. **Read at build time** — set it in the deployment environment *before* building, or canonical URLs will point at localhost. |
+| `NEXT_PUBLIC_SITE_URL` | Absolute base URL used for canonicals, `hreflang`, the sitemap and OG images. **Read at build time.** On Vercel it can stay unset: the build falls back to the project's production domain. Set it once you add a custom domain. |
 | `RESEND_API_KEY` | Enables the contact form. Without it the form is not rendered at all and the contact section shows only the channel list. |
 | `CONTACT_TO` | Inbox that receives form submissions. Falls back to the address in `src/content/profile.ts`. |
 

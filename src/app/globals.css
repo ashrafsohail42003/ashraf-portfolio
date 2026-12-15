@@ -121,6 +121,19 @@ html[lang="ar"] h4 {
   text-transform: none;
 }
 
+/*
+ * IBM Plex Mono has no Arabic glyphs, so Arabic words inside mono labels
+ * (stats, chips, the "built on" card) fell through to a system monospace
+ * face that does not join the letters. The Arabic face is limited by its
+ * unicode-range, so listing it first catches Arabic letters only; digits,
+ * Latin and symbols still render in Plex Mono.
+ */
+html[lang="ar"] .font-mono,
+html[lang="ar"] .prose-note code {
+  font-family: 'IBM Plex Sans Arabic', var(--font-plex-mono), ui-monospace,
+    monospace;
+}
+
 ::selection {
   background-color: color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--text);
