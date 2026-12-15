@@ -44,12 +44,12 @@ export function ProjectCard({
   return (
     <article className="card-base card-hover flex h-full flex-col overflow-hidden">
       {project.diagram === 'rag' ? (
-        <div className="border-b border-[var(--border)] p-5">
-          <RagDiagram />
+        <div className="flex aspect-[16/9] items-center border-b border-[var(--border)] bg-[var(--surface)] p-5">
+          <RagDiagram variant="compact" />
         </div>
       ) : project.diagram === 'unlearning' ? (
-        <div className="border-b border-[var(--border)] p-5">
-          <UnlearningDiagram />
+        <div className="flex aspect-[16/9] items-center border-b border-[var(--border)] bg-[var(--surface)] p-5">
+          <UnlearningDiagram variant="compact" />
         </div>
       ) : (
         <ProjectCover
