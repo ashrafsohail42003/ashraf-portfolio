@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ExternalLink, Github, Info, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,39 @@ const categoryKey = {
   tools: 'categoryTools',
 } as const;
 
+/**
+ * The cover sits inside a link to the deployment when there is one, so the
+ * picture of a project is also the way into it; without a deployment it is
+ * a plain box and the card's buttons carry the navigation.
+ */
+function CoverFrame({
+  href,
+  label,
+  children,
+}: {
+  href?: string;
+  label: string;
+  children: ReactNode;
+}) {
+  if (!href) return <div className="relative">{children}</div>;
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer noopener"
+      aria-label={label}
+      className="group/cover relative block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-[var(--accent)] opacity-0 transition-opacity duration-200 group-hover/cover:opacity-[0.07]"
+      />
+    </a>
+  );
+}
+
 export function ProjectCard({
   project,
   index,
@@ -42,7 +76,10 @@ export function ProjectCard({
 
   return (
     <article className="card-base card-hover flex h-full flex-col overflow-hidden">
-      <div className="relative">
+      <CoverFrame
+        href={project.links.live}
+        label={t('openLive', { title: project.title[locale] })}
+      >
         {project.diagram === 'unlearning' ? (
           <div className="flex aspect-[16/9] items-center border-b border-[var(--border)] bg-[var(--surface)] p-5">
             <UnlearningDiagram variant="compact" />
@@ -65,7 +102,7 @@ export function ProjectCard({
             {t('liveBadge')}
           </span>
         ) : null}
-      </div>
+      </CoverFrame>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-[var(--text-muted)]">

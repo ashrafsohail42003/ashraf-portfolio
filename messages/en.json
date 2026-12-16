@@ -108,7 +108,8 @@
     "categoryResearch": "Research",
     "categoryWeb": "Web",
     "categoryTools": "Tools",
-    "liveBadge": "Live"
+    "liveBadge": "Live",
+    "openLive": "Open the live demo of {title}"
   },
   "teaching": {
     "eyebrow": "Teaching",

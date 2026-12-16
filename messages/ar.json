@@ -108,7 +108,8 @@
     "categoryResearch": "البحث",
     "categoryWeb": "الويب",
     "categoryTools": "الأدوات",
-    "liveBadge": "يعمل الآن"
+    "liveBadge": "يعمل الآن",
+    "openLive": "افتح النسخة الحيّة من {title}"
   },
   "teaching": {
     "eyebrow": "التدريس",
