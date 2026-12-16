@@ -7,7 +7,7 @@ import { routing } from '@/i18n/routing';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/Chip';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { RagDiagram } from '@/components/ui/RagDiagram';
+import { ProjectCover } from '@/components/ui/ProjectCover';
 import { UnlearningDiagram } from '@/components/ui/UnlearningDiagram';
 import { featuredProjects, getProject } from '@/content/projects';
 import { canonical, languageAlternates, siteUrl } from '@/lib/site';
@@ -129,15 +129,21 @@ export default async function ProjectPage({
         ) : null}
       </header>
 
-      {project.diagram === 'rag' ? (
-        <div className="card-base mt-10 p-6 md:p-8">
-          <RagDiagram />
-        </div>
-      ) : project.diagram === 'unlearning' ? (
+      {project.diagram === 'unlearning' ? (
         <div className="card-base mt-10 p-6 md:p-8">
           <UnlearningDiagram />
         </div>
-      ) : null}
+      ) : (
+        <div className="mt-10">
+          <ProjectCover
+            title={project.title[typed]}
+            category={project.category}
+            art={project.art}
+            rounded={false}
+            alt={tp('coverAlt', { title: project.title[typed] })}
+          />
+        </div>
+      )}
 
       <div className="mt-10 flex flex-col gap-10">
         <section className="flex flex-col gap-3">

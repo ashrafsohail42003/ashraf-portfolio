@@ -2,66 +2,6 @@ import type { Project } from '@/lib/types';
 
 export const projects: Project[] = [
   {
-    slug: 'iug-rag-assistant',
-    featured: true,
-    category: 'ai',
-    status: 'production',
-    title: {
-      en: 'IUG RAG Assistant',
-      ar: 'مساعد الجامعة الإسلامية الذكي (RAG)',
-    },
-    tagline: {
-      en: 'Permission-aware answers for students and staff',
-      ar: 'إجابات دقيقة بصلاحيات لطلاب الجامعة وموظفيها',
-    },
-    summary: {
-      en: 'Students and staff at the Islamic University of Gaza waited hours for answers. I built a RAG assistant with permission controls, so each user gets accurate answers from the documents they are allowed to see. Answers now arrive in seconds, and the performance rating rose from 3 to 4.7.',
-      ar: 'كان طلاب الجامعة الإسلامية بغزة وموظفوها ينتظرون ساعات للحصول على إجابة. بنيت مساعد RAG بنظام صلاحيات، فيحصل كل مستخدم على إجابات دقيقة من المستندات المسموح له بها. صارت الإجابة تصل في ثوانٍ، وارتفع تقييم الأداء من 3 إلى 4.7.',
-    },
-    role: { en: 'Developer', ar: 'المطوّر' },
-    features: [
-      {
-        en: 'Answers questions from students and employees using university documents',
-        ar: 'يجيب عن أسئلة الطلاب والموظفين اعتمادًا على مستندات الجامعة',
-      },
-      {
-        en: 'Role-based permissions: each user retrieves only documents allowed for their role',
-        ar: 'صلاحيات حسب الدور: لا يسترجع كل مستخدم إلا المستندات المسموح بها لدوره',
-      },
-      {
-        en: 'Replaces slow manual replies with instant answers',
-        ar: 'يستبدل بالردود اليدوية البطيئة إجاباتٍ فورية',
-      },
-    ],
-    engineeringFocus: [
-      {
-        en: 'Retrieval pipeline built with LangChain',
-        ar: 'خط استرجاع مبني باستخدام LangChain',
-      },
-      {
-        en: 'Access control enforced at retrieval time, not only in the UI',
-        ar: 'تطبيق الصلاحيات عند الاسترجاع نفسه، لا في الواجهة وحدها',
-      },
-      {
-        en: 'Measured impact through the performance rating',
-        ar: 'قياس الأثر عبر تقييم الأداء',
-      },
-    ],
-    results: [
-      {
-        en: 'Answer time: hours → seconds',
-        ar: 'زمن الإجابة: ساعات ← ثوانٍ',
-      },
-      {
-        en: 'Performance rating: 3 → 4.7',
-        ar: 'تقييم الأداء: 3 ← 4.7',
-      },
-    ],
-    stack: ['Python', 'LangChain'],
-    diagram: 'rag',
-    links: { caseStudy: true },
-  },
-  {
     slug: 'identity-unlearning',
     featured: true,
     category: 'research',
@@ -108,6 +48,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'moneylens',
+    art: 'moneylens',
     featured: false,
     category: 'web',
     status: 'completed',
@@ -136,6 +77,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'mostaql-radar',
+    art: 'radar',
     featured: false,
     category: 'tools',
     status: 'completed',
@@ -160,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ai-lesson-video-pipeline',
+    art: 'video',
     featured: false,
     category: 'ai',
     status: 'in-progress',
@@ -194,6 +137,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'e-commerce-core',
+    art: 'commerce',
     featured: false,
     category: 'web',
     status: 'completed',
@@ -224,6 +168,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'studymate',
+    art: 'planner',
     featured: false,
     category: 'web',
     status: 'completed',
@@ -250,6 +195,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'locked-in',
+    art: 'vault',
     featured: false,
     category: 'tools',
     status: 'completed',
@@ -270,6 +216,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'cshub',
+    art: 'community',
     featured: false,
     category: 'web',
     status: 'production',
@@ -337,6 +284,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'onlinemihna',
+    art: 'talent',
     featured: false,
     category: 'web',
     status: 'production',
@@ -416,6 +364,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'portfolio-cms',
+    art: 'cms',
     featured: false,
     category: 'web',
     status: 'production',

@@ -57,14 +57,30 @@ export default async function OpenGraphImage({
           fontFamily: 'IBM Plex Sans Arabic',
         }}
       >
-        <svg width="96" height="96" viewBox="0 0 80 80">
+        <svg width="104" height="104" viewBox="0 0 40 40">
           <path
-            d="M14 22h52L40 68 14 22Z"
+            d="M16 9h15v15H16z"
             fill="none"
             stroke="#F0642A"
-            strokeWidth="5"
-            strokeLinejoin="round"
+            strokeOpacity="0.45"
+            strokeWidth="1.6"
           />
+          <path
+            d="M9 16 16 9M24 16 31 9M24 31l7-7M9 31l7-7"
+            fill="none"
+            stroke="#F0642A"
+            strokeOpacity="0.6"
+            strokeWidth="1.6"
+          />
+          <path d="M9 16h15v15H9z" fill="none" stroke="#F0642A" strokeWidth="2" />
+          <circle cx="16" cy="9" r="2.1" fill="#F0642A" fillOpacity="0.55" />
+          <circle cx="31" cy="9" r="2.1" fill="#F0642A" fillOpacity="0.55" />
+          <circle cx="31" cy="24" r="2.1" fill="#F0642A" fillOpacity="0.55" />
+          <circle cx="16" cy="24" r="2.1" fill="#F0642A" fillOpacity="0.55" />
+          <circle cx="9" cy="16" r="2.9" fill="#F0642A" />
+          <circle cx="24" cy="16" r="2.9" fill="#F0642A" />
+          <circle cx="24" cy="31" r="2.9" fill="#F0642A" />
+          <circle cx="9" cy="31" r="2.9" fill="#F0642A" />
         </svg>
         <div
           style={{

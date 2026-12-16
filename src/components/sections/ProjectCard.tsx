@@ -5,7 +5,6 @@ import { ExternalLink, Github, Info, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/Chip';
 import { ProjectCover } from '@/components/ui/ProjectCover';
-import { RagDiagram } from '@/components/ui/RagDiagram';
 import { UnlearningDiagram } from '@/components/ui/UnlearningDiagram';
 import { Link } from '@/i18n/navigation';
 import type { Locale, Project } from '@/lib/types';
@@ -43,21 +42,30 @@ export function ProjectCard({
 
   return (
     <article className="card-base card-hover flex h-full flex-col overflow-hidden">
-      {project.diagram === 'rag' ? (
-        <div className="flex aspect-[16/9] items-center border-b border-[var(--border)] bg-[var(--surface)] p-5">
-          <RagDiagram variant="compact" />
-        </div>
-      ) : project.diagram === 'unlearning' ? (
-        <div className="flex aspect-[16/9] items-center border-b border-[var(--border)] bg-[var(--surface)] p-5">
-          <UnlearningDiagram variant="compact" />
-        </div>
-      ) : (
-        <ProjectCover
-          title={project.title[locale]}
-          category={project.category}
-          alt={t('coverAlt', { title: project.title[locale] })}
-        />
-      )}
+      <div className="relative">
+        {project.diagram === 'unlearning' ? (
+          <div className="flex aspect-[16/9] items-center border-b border-[var(--border)] bg-[var(--surface)] p-5">
+            <UnlearningDiagram variant="compact" />
+          </div>
+        ) : (
+          <ProjectCover
+            title={project.title[locale]}
+            category={project.category}
+            art={project.art}
+            alt={t('coverAlt', { title: project.title[locale] })}
+          />
+        )}
+
+        {project.links.live ? (
+          <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--surface)]/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-[var(--accent)] backdrop-blur-sm">
+            <span
+              aria-hidden="true"
+              className="pulse-dot size-1.5 rounded-full bg-[var(--accent)]"
+            />
+            {t('liveBadge')}
+          </span>
+        ) : null}
+      </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-[var(--text-muted)]">
@@ -109,7 +117,7 @@ export function ProjectCard({
 
         <div className="mt-auto flex flex-wrap gap-2 pt-3">
           {project.links.live ? (
-            <Button asChild size="sm" variant="secondary">
+            <Button asChild size="sm">
               <a
                 href={project.links.live}
                 target="_blank"

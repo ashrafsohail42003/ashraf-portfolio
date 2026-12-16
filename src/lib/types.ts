@@ -5,6 +5,8 @@ export type Locale = 'en' | 'ar';
 export const pick = (value: Localized, locale: Locale): string =>
   value[locale];
 
+import type { ProjectArtKey } from '@/components/ui/ProjectArt';
+
 export type ProjectCategory = 'ai' | 'research' | 'web' | 'tools';
 export type ProjectStatus =
   | 'production'
@@ -27,7 +29,9 @@ export type Project = {
   engineeringFocus?: Localized[];
   results?: Localized[];
   stack?: string[];
-  diagram?: 'rag' | 'unlearning';
+  /** The cover scene drawn for this project; falls back to the category icon. */
+  art?: ProjectArtKey;
+  diagram?: 'unlearning';
   links: {
     live?: string;
     github?: string;
@@ -105,7 +109,7 @@ export type ContactChannel = {
 export type Stat = {
   id: string;
   value?: string;
-  computed?: 'certificateHours' | 'certificateCount';
+  computed?: 'certificateHours' | 'certificateCount' | 'projectCount';
   valueAr?: string;
   label: Localized;
 };

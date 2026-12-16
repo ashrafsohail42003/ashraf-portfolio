@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { CubeGraph } from '@/components/ui/LogoMark';
 import { profile } from '@/content/profile';
 
 const CHIP_POSITIONS = [
@@ -8,7 +9,7 @@ const CHIP_POSITIONS = [
   { top: '38%', insetInlineStart: '0%' },
 ];
 
-/** ∇ on an ember disc, two orbit rings, four drifting technology chips. */
+/** The cube graph on an ember disc, two orbit rings, four drifting chips. */
 export async function HeroEmblem() {
   const t = await getTranslations('hero');
 
@@ -32,18 +33,12 @@ export async function HeroEmblem() {
         className="absolute inset-[30%] grid place-items-center rounded-full bg-[var(--accent)]"
       >
         <svg
-          viewBox="0 0 80 80"
-          className="size-1/2 text-[var(--accent-fg)]"
+          viewBox="0 0 40 40"
+          className="size-[62%]"
           aria-hidden="true"
           focusable="false"
         >
-          <path
-            d="M14 22h52L40 68 14 22Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4"
-            strokeLinejoin="round"
-          />
+          <CubeGraph color="var(--accent-fg)" />
         </svg>
       </div>
 

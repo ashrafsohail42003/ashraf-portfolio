@@ -3,7 +3,6 @@ import { routing } from '@/i18n/routing';
 import { Hero } from '@/components/sections/Hero';
 import { StatsStrip } from '@/components/sections/StatsStrip';
 import { About } from '@/components/sections/About';
-import { FeaturedCase } from '@/components/sections/FeaturedCase';
 import { Journey } from '@/components/sections/Journey';
 import { Expertise } from '@/components/sections/Expertise';
 import { Projects } from '@/components/sections/Projects';
@@ -36,7 +35,6 @@ export default async function HomePage({
       <Hero />
       <StatsStrip />
       <About />
-      <FeaturedCase />
       <Journey />
       <Expertise />
       <Projects />

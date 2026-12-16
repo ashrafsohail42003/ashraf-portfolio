@@ -47,15 +47,15 @@
     "viewWork": "View my work",
     "viewCv": "View CV",
     "builtOn": "built on",
-    "emblemLabel": "Nabla monogram with orbiting technology chips",
+    "emblemLabel": "Three-dimensional neural-lattice mark with orbiting technology chips",
     "rotatingLabel": "I build RAG assistants, LLM agents, ML models that ship, and explanations that land."
   },
   "about": {
     "eyebrow": "About",
-    "headingTop": "From equations",
+    "headingTop": "From first principles",
     "headingAccent": "to working AI.",
-    "p1": "My story with mathematics began when a teacher told me I was the smartest student he had ever taught. I competed in city-level math competitions throughout school, and the question I kept asking, \"why does this work?\", is the one I now ask of every model I build.",
-    "p2": "In Gaza, on an unstable connection and a modest laptop, I built a RAG assistant for the Islamic University of Gaza. Students and staff now get answers in seconds instead of hours. During the war I volunteered in data work for patients and medical studies, and learned that a model is worth only the difference it makes to people.",
+    "p1": "I'm a computer engineer who moved from building interfaces to building the systems behind them. The question I kept asking at every step — why does this actually work? — is the one I now ask of every model I train.",
+    "p2": "In Gaza, on an unstable connection and a modest laptop, I shipped production web and AI systems with a small team. During the war I volunteered in data work for patients and medical studies, and learned that a model is worth only the difference it makes to people.",
     "currentlyLabel": "Currently",
     "currently1": "MSc Computer Engineering (AI-focused), Islamic University of Gaza — expected May 2027",
     "currently2": "Building an Arabic Machine Learning diploma",
@@ -64,21 +64,9 @@
   "stats": {
     "label": "Key numbers"
   },
-  "featured": {
-    "eyebrow": "Featured case study",
-    "title": "Hours to seconds: a RAG assistant for a university",
-    "body": "Students and staff at the Islamic University of Gaza waited hours for answers. I built a RAG assistant with permission controls, so each user gets accurate answers from the documents they are allowed to see. Answers now arrive in seconds, and the performance rating rose from 3 to 4.7.",
-    "cta": "Read the case study",
-    "diagramLabel": "RAG pipeline: a question from a student or staff member passes access control, a retriever over university documents and an LLM via LangChain, and returns an answer.",
-    "step1": "Student/staff question",
-    "step2": "Access control",
-    "step3": "Retriever over university documents",
-    "step4": "LLM via LangChain",
-    "step5": "Answer"
-  },
   "journey": {
     "eyebrow": "Journey",
-    "headingTop": "From competitions",
+    "headingTop": "From engineering",
     "headingAccent": "to research."
   },
   "expertise": {
@@ -119,7 +107,8 @@
     "categoryAi": "AI & LLM",
     "categoryResearch": "Research",
     "categoryWeb": "Web",
-    "categoryTools": "Tools"
+    "categoryTools": "Tools",
+    "liveBadge": "Live"
   },
   "teaching": {
     "eyebrow": "Teaching",

@@ -4,6 +4,7 @@ import {
   certificateCount,
   certificateHoursFloored,
 } from '@/content/certificates';
+import { projects } from '@/content/projects';
 import type { Locale } from '@/lib/types';
 import { CountUp } from './CountUp';
 
@@ -23,7 +24,9 @@ export async function StatsStrip() {
               ? certificateHoursFloored
               : stat.computed === 'certificateCount'
                 ? certificateCount
-                : null;
+                : stat.computed === 'projectCount'
+                  ? projects.length
+                  : null;
 
           return (
             <div

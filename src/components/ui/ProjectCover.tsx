@@ -5,6 +5,7 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
+import { ProjectArt, type ProjectArtKey } from '@/components/ui/ProjectArt';
 import type { ProjectCategory } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -15,25 +16,38 @@ const icons: Record<ProjectCategory, LucideIcon> = {
   tools: Wrench,
 };
 
-/** Generated cover: dot grid, category icon, mono title, ember corner. */
+/**
+ * A project's cover. With an `art` key it draws that project's own scene;
+ * without one it falls back to the dot-grid card with the category icon,
+ * so a newly added project is never left with a hole in the grid.
+ */
 export function ProjectCover({
   title,
   category,
+  art,
   alt,
+  rounded = true,
   className,
 }: {
   title: string;
   category: ProjectCategory;
+  art?: ProjectArtKey;
   alt: string;
+  /** The card clips the cover's top corners; a case-study hero does not. */
+  rounded?: boolean;
   className?: string;
 }) {
   const Icon = icons[category];
+
   return (
     <div
       role="img"
       aria-label={alt}
       className={cn(
-        'relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-t-[15px] border-b border-[var(--border)] bg-[var(--surface)]',
+        'relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-[var(--border)] bg-[var(--surface)]',
+        rounded
+          ? 'rounded-t-[15px] border-b'
+          : 'rounded-[15px] border',
         className,
       )}
     >
@@ -54,16 +68,28 @@ export function ProjectCover({
         aria-hidden="true"
         className="absolute end-0 top-0 h-1 w-16 bg-[var(--accent)]"
       />
-      <div className="relative flex flex-col items-center gap-3 px-6 text-center">
-        <Icon
-          className="size-10 text-[var(--accent)]"
-          strokeWidth={1.5}
+
+      {art ? (
+        <svg
+          viewBox="0 0 320 180"
+          className="relative size-full"
           aria-hidden="true"
-        />
-        <span className="line-clamp-2 font-mono text-xs text-[var(--text-muted)]">
-          {title}
-        </span>
-      </div>
+          focusable="false"
+        >
+          <ProjectArt art={art} />
+        </svg>
+      ) : (
+        <div className="relative flex flex-col items-center gap-3 px-6 text-center">
+          <Icon
+            className="size-10 text-[var(--accent)]"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+          <span className="line-clamp-2 font-mono text-xs text-[var(--text-muted)]">
+            {title}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

@@ -2,21 +2,20 @@ import type { Stat } from '@/lib/types';
 
 export const stats: Stat[] = [
   {
-    id: 'answer-time',
-    value: 'Hours → seconds',
-    valueAr: 'ساعات ← ثوانٍ',
+    id: 'projects',
+    computed: 'projectCount',
     label: {
-      en: 'RAG answer time at IUG',
-      ar: 'زمن الإجابة في نظام RAG بالجامعة',
+      en: 'projects built and shipped',
+      ar: 'مشروعًا بُني وأُطلق',
     },
   },
   {
-    id: 'rating',
-    value: '3 → 4.7',
-    valueAr: '3 ← 4.7',
+    id: 'gpa',
+    value: '87.9%',
+    valueAr: '87.9%',
     label: {
-      en: 'RAG performance rating',
-      ar: 'تقييم أداء نظام RAG',
+      en: 'BSc Computer Engineering GPA',
+      ar: 'معدل بكالوريوس هندسة الحاسوب',
     },
   },
   {

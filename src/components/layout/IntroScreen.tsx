@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLocale } from 'next-intl';
+import { CubeGraph } from '@/components/ui/LogoMark';
 import { usePrefersReducedMotion } from '@/lib/use-reveal';
 import { profile } from '@/content/profile';
 import type { Locale } from '@/lib/types';
@@ -56,19 +57,12 @@ export function IntroScreen() {
     >
       <div className="flex flex-col items-center gap-5">
         <svg
-          viewBox="0 0 80 80"
-          className="size-20 text-[var(--accent)]"
+          viewBox="0 0 40 40"
+          className="intro-mark size-20"
           aria-hidden="true"
           focusable="false"
         >
-          <path
-            d="M14 22h52L40 68 14 22Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinejoin="round"
-            className="intro-nabla"
-          />
+          <CubeGraph />
         </svg>
         <p className="intro-name text-lg font-semibold tracking-tight">
           {profile.name[locale]}

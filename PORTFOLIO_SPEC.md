@@ -68,10 +68,10 @@ src/
   app/sitemap.ts  app/robots.ts
   components/
     layout/   Navbar, Footer, ScrollProgress, BackToTop, ThemeToggle, LocaleSwitch, IntroScreen
-    sections/ Hero, StatsStrip, About, FeaturedCase, Journey, Expertise, Projects,
+    sections/ Hero, StatsStrip, About, Journey, Expertise, Projects,
               Teaching, Research, Experience, SkillsStack, Certificates, NotesPreview, Contact
     ui/       shadcn primitives + SectionHeading, Eyebrow, Chip, Card,
-              LogoMark, HeroEmblem, ProjectCover, RagDiagram, UnlearningDiagram
+              LogoMark, HeroEmblem, ProjectCover, ProjectArt, UnlearningDiagram
   content/
     profile.ts  stats.ts  journey.ts  expertise.ts  projects.ts  teaching.ts
     research.ts  experience.ts  education.ts  skills.ts  certificates.ts  contact.ts
@@ -134,7 +134,7 @@ Palette «شغف المنافسة»: deep navy for trust, ember orange for drive
 | `--border` | #1C3355 | #E8D9C7 | Hairlines (1px) |
 | `--text` | #FFF6EE | #0D2340 | Body text and headings |
 | `--text-muted` | #A9B4C6 | #5E6470 | Secondary text |
-| `--accent` | #F0642A | #C2410C | Eyebrows, highlights, ∇ mark, active states |
+| `--accent` | #F0642A | #C2410C | Eyebrows, highlights, the cube mark, active states |
 | `--accent-fg` | #08152A | #FFFFFF | Text on accent buttons |
 | `--link` | #7EA6E8 | #2B5BA8 | Inline links |
 
@@ -152,7 +152,7 @@ Scale: hero name `clamp(2.5rem, 6vw, 4.5rem)`, section headings `clamp(2rem, 4vw
 
 ### Signature elements
 
-- **Logo mark:** monogram "AK" with the ∇ (nabla) symbol in `--accent`. Inline SVG component `<LogoMark />`; also used as favicon and in the OG image.
+- **Logo mark:** a cube drawn as a node graph — a 3D neural lattice — in `--accent`, depth carried by node scale and opacity alone. Inline SVG components `<CubeGraph />` (geometry) and `<LogoMark />` (geometry on its rounded tile); also used as favicon and in the OG image.
 - **Eyebrow label** above every section heading: a 24px accent line, then the label in Plex Mono, 12px, accent color, wide tracking in English only (e.g. `— PROJECTS` / `— المشاريع`).
 - **Two-tone headings:** first line `--text`, second line `--accent` (e.g. "From equations / to working AI.").
 - **Whiteboard highlight:** key phrases get a hand-drawn ember underline (inline SVG stroke, animated once on reveal). This is the "teaching" signature.
@@ -172,7 +172,7 @@ The home page renders blocks 4.0–4.16 in this order; 4.17 is a separate page. 
 
 ### 4.0 Intro screen
 
-First visit per session only (`sessionStorage`), max 1.6s: ∇ mark draws in, then the name fades up and the screen lifts away. Skipped entirely under reduced motion. Never blocks content for crawlers (render the page underneath).
+First visit per session only (`sessionStorage`), max 1.6s: the cube mark scales in, then the name fades up and the screen lifts away. Skipped entirely under reduced motion. Never blocks content for crawlers (render the page underneath).
 
 ### 4.1 Navbar (sticky)
 
@@ -197,7 +197,7 @@ Two columns on desktop (text start, emblem end), stacked on mobile. No photo of 
 | Buttons | View my work · View CV (opens /resume) | شاهد أعمالي · السيرة الذاتية |
 | Foundations card | built on › Linear Algebra › Statistics › Optimization › Probability | مبني على › الجبر الخطي › الإحصاء › التحسين › الاحتمالات |
 
-Emblem: a large ∇ mark centered on an ember disc, two thin orbit rings, and four floating chips (Python, LangChain, NumPy, Next.js). The foundations card is styled like a terminal (Plex Mono, `›` prompts) and overlaps the emblem's bottom-start corner.
+Emblem: the cube mark centered on an ember disc, two thin orbit rings, and four floating chips (Python, LangChain, NumPy, Next.js). The foundations card is styled like a terminal (Plex Mono, `›` prompts) and overlaps the emblem's bottom-start corner.
 
 ### 4.3 Stats strip
 
@@ -495,7 +495,7 @@ Motion is calm and purposeful: one entrance per element, nothing loops except th
 
 | Element | Behaviour | Timing |
 | --- | --- | --- |
-| Intro screen | ∇ stroke draws, name fades up, screen slides up | ≤ 1.6s total, once per session |
+| Intro screen | cube mark scales in, name fades up, screen slides up | ≤ 1.6s total, once per session |
 | Section reveal | Fade + 16px rise when 20% in view (`whileInView`, `once: true`); children stagger | 0.5s, stagger 0.06s |
 | Hero rotating line | Typewriter: type, hold, delete, next phrase; caret in accent | 45ms/char, hold 1.8s; respects locale direction |
 | Orbit chips | Chips drift slowly along the two rings | 40s per revolution; pauses on hover and when off-screen |
@@ -520,7 +520,7 @@ RTL: horizontal entrance offsets flip in Arabic (use `x: isRtl ? -16 : 16`). Len
 | Description | ML Engineer from Gaza building LLM and RAG systems, teaching machine learning in Arabic, and researching machine unlearning. | مهندس تعلّم آلي من غزة يبني أنظمة LLM وRAG، ويدرّس تعلّم الآلة بالعربية، ويبحث في نسيان الآلة. |
 | OG site name | Ashraf Kahlout Portfolio | معرض أعمال أشرف الكحلوت |
 
-- `opengraph-image.tsx` per locale (1200×630, navy background, ∇ mark, name, tagline); Twitter card `summary_large_image`.
+- `opengraph-image.tsx` per locale (1200×630, navy background, cube mark, name, tagline); Twitter card `summary_large_image`.
 - `alternates.languages` for `en` and `ar` plus `x-default`; canonical URLs; `og:locale` `en_US` / `ar_PS`.
 - JSON-LD `Person` on the home page: name, alternateName "أشرف الكحلوت", jobTitle "ML Engineer", alumniOf Islamic University of Gaza, address Gaza, Palestine, `sameAs` = LinkedIn, GitHub, Mostaql, Upwork, Instagram. Projects pages add `CreativeWork`; notes add `Article`.
 - `sitemap.ts` (both locales, projects, notes) and `robots.ts`. Site URL from `NEXT_PUBLIC_SITE_URL`.

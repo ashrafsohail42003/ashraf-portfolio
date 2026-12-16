@@ -3,15 +3,6 @@ import type { JourneyStep } from '@/lib/types';
 export const journey: JourneyStep[] = [
   {
     id: '01',
-    tag: { en: 'Foundations', ar: 'الأساس' },
-    title: { en: 'Mathematics', ar: 'الرياضيات' },
-    body: {
-      en: 'Competed in city-level math competitions throughout school.',
-      ar: 'نافست في مسابقات الرياضيات على مستوى المدينة طوال سنوات المدرسة.',
-    },
-  },
-  {
-    id: '02',
     tag: { en: 'Degree', ar: 'الشهادة' },
     title: {
       en: 'BSc Computer Engineering, IUG',
@@ -23,7 +14,7 @@ export const journey: JourneyStep[] = [
     },
   },
   {
-    id: '03',
+    id: '02',
     tag: { en: 'Web engineering', ar: 'هندسة الويب' },
     title: { en: 'React & Next.js', ar: 'React وNext.js' },
     body: {
@@ -32,19 +23,19 @@ export const journey: JourneyStep[] = [
     },
   },
   {
-    id: '04',
+    id: '03',
     tag: { en: 'Machine learning', ar: 'تعلّم الآلة' },
     title: {
       en: 'From models to production',
       ar: 'من النماذج إلى التشغيل',
     },
     body: {
-      en: 'Supervised Machine Learning (Stanford × DeepLearning.AI, Apr 2026), Axsos Academy Data Science & ML Bootcamp (660 hours, Aug 2026), and the RAG assistant for IUG.',
-      ar: 'مساق Supervised Machine Learning من Stanford وDeepLearning.AI (أبريل 2026)، ومعسكر علوم البيانات وتعلّم الآلة في Axsos Academy (660 ساعة، أغسطس 2026)، ومساعد RAG للجامعة.',
+      en: 'Supervised Machine Learning (Stanford × DeepLearning.AI, Apr 2026) and the Axsos Academy Data Science & ML Bootcamp (660 hours, Aug 2026).',
+      ar: 'مساق Supervised Machine Learning من Stanford وDeepLearning.AI (أبريل 2026)، ومعسكر علوم البيانات وتعلّم الآلة في Axsos Academy (660 ساعة، أغسطس 2026).',
     },
   },
   {
-    id: '05',
+    id: '04',
     tag: { en: 'Research & teaching', ar: 'البحث والتدريس' },
     title: { en: 'Going deeper', ar: 'نحو العمق' },
     body: {
